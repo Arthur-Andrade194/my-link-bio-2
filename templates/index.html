@@ -21,7 +21,13 @@
       </form>
       <ul>
         {% for link in links %}
-          <li class="link-card"><a href="{{ link.url }}">{{ link.name }}</a></li>
+          <li class="link-card">
+            <a href="{{ link.url }}">{{ link.name }}</a>
+            <form class="delete-form" action="{{ url_for('delete_link') }}" method="post">
+              <input type="hidden" name="link_index" value="{{ loop.index0 }}">
+              <button class="delete-button" type="submit">Delete</button>
+            </form>
+          </li>
         {% endfor %}
       </ul>
     </main>
