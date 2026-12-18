@@ -90,7 +90,7 @@ ul {
 
 .link-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.1rem;
@@ -113,6 +113,35 @@ ul {
 
 .link-card a:hover {
   text-decoration: underline;
+}
+
+.link-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.link-metadata {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  color: #526078;
+  font-size: 0.875rem;
+}
+
+.link-metadata div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.link-metadata dt {
+  font-weight: 600;
+}
+
+.link-metadata dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .link-card-actions {

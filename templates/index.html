@@ -22,7 +22,14 @@
       <ul>
         {% for link in links %}
           <li class="link-card">
-            <a href="{{ link.url }}">{{ link.name }}</a>
+            <div class="link-card-copy">
+              <a href="{{ link.url }}">{{ link.name }}</a>
+              <dl class="link-metadata">
+                <div><dt>Title</dt><dd>{{ link.title }}</dd></div>
+                <div><dt>Description</dt><dd>{{ link.description }}</dd></div>
+                <div><dt>Image URL</dt><dd>{{ link.image_url }}</dd></div>
+              </dl>
+            </div>
             <div class="link-card-actions">
               <form class="action-form" action="{{ url_for('edit_link', link_index=loop.index0) }}" method="get">
                 <button class="edit-button" type="submit">Edit</button>

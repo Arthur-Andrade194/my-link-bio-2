@@ -1,12 +1,43 @@
 from flask import Flask, abort, redirect, render_template, request, url_for
+import requests
+from bs4 import BeautifulSoup
 
 app = Flask(__name__)
 
+NOT_AVAILABLE = "Not Available"
+
 links = [
-    {"name": "GitHub", "url": "https://github.com"},
-    {"name": "Wikipedia", "url": "https://www.wikipedia.org"},
-    {"name": "Python", "url": "https://www.python.org"},
+    {"name": "GitHub", "url": "https://github.com", "title": NOT_AVAILABLE, "description": NOT_AVAILABLE, "image_url": NOT_AVAILABLE},
+    {"name": "Wikipedia", "url": "https://www.wikipedia.org", "title": NOT_AVAILABLE, "description": NOT_AVAILABLE, "image_url": NOT_AVAILABLE},
+    {"name": "Python", "url": "https://www.python.org", "title": NOT_AVAILABLE, "description": NOT_AVAILABLE, "image_url": NOT_AVAILABLE},
 ]
+
+
+def get_page_metadata(url):
+    metadata = {
+        "title": NOT_AVAILABLE,
+        "description": NOT_AVAILABLE,
+        "image_url": NOT_AVAILABLE,
+    }
+
+    try:
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+    except requests.RequestException:
+        return metadata
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    open_graph_tags = {
+        "title": "og:title",
+        "description": "og:description",
+        "image_url": "og:image",
+    }
+    for field, property_name in open_graph_tags.items():
+        tag = soup.find("meta", property=property_name)
+        if tag and tag.get("content", "").strip():
+            metadata[field] = tag["content"].strip()
+
+    return metadata
 
 
 @app.route("/")
@@ -19,7 +50,7 @@ def add_link():
     name = request.form.get("name", "").strip()
     url = request.form.get("url", "").strip()
     if name and url:
-        links.append({"name": name, "url": url})
+        links.append({"name": name, "url": url, **get_page_metadata(url)})
     return redirect(url_for("home"))
 
 
@@ -44,7 +75,10 @@ def edit_link(link_index):
         name = request.form.get("name", "").strip()
         url = request.form.get("url", "").strip()
         if name and url:
-            link.update({"name": name, "url": url})
+            updated_link = {"name": name, "url": url}
+            if url != link["url"]:
+                updated_link.update(get_page_metadata(url))
+            link.update(updated_link)
         return redirect(url_for("home"))
 
     return render_template("edit.html", link=link, link_index=link_index)
