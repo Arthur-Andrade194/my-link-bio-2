@@ -4,23 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Links</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
-    <nav>
-      <a href="{{ url_for('about') }}">About</a>
-    </nav>
-    <h1>My Links</h1>
-    <form action="{{ url_for('add_link') }}" method="post">
-      <label for="name">Site name:</label>
-      <input type="text" id="name" name="name" required>
-      <label for="url">URL:</label>
-      <input type="url" id="url" name="url" required>
-      <button type="submit">Add Link</button>
-    </form>
-    <ul>
-      {% for link in links %}
-        <li><a href="{{ link.url }}">{{ link.name }}</a></li>
-      {% endfor %}
-    </ul>
+    <main class="page-container">
+      <nav class="site-nav">
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+      <h1>My Links</h1>
+      <form action="{{ url_for('add_link') }}" method="post">
+        <label for="name">Site name:</label>
+        <input type="text" id="name" name="name" placeholder="My website" required>
+        <label for="url">URL:</label>
+        <input type="url" id="url" name="url" placeholder="https://example.com" required>
+        <button type="submit">Add Link</button>
+      </form>
+      <ul>
+        {% for link in links %}
+          <li class="link-card"><a href="{{ link.url }}">{{ link.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </main>
   </body>
 </html>
