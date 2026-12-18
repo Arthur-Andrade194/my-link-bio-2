@@ -115,7 +115,13 @@ ul {
   text-decoration: underline;
 }
 
-.delete-form {
+.link-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-form {
   display: block;
   margin: 0;
   padding: 0;
@@ -123,8 +129,20 @@ ul {
   background: transparent;
 }
 
-.delete-button {
+.action-form button {
   margin: 0;
+}
+
+.edit-button {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.edit-button:hover {
+  background: #c7d2fe;
+}
+
+.delete-button {
   background: #dc2626;
 }
 
