@@ -1,16 +1,26 @@
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request, url_for
 
 app = Flask(__name__)
+
+links = [
+    {"name": "GitHub", "url": "https://github.com"},
+    {"name": "Wikipedia", "url": "https://www.wikipedia.org"},
+    {"name": "Python", "url": "https://www.python.org"},
+]
 
 
 @app.route("/")
 def home():
-    links = [
-        {"name": "GitHub", "url": "https://github.com"},
-        {"name": "Wikipedia", "url": "https://www.wikipedia.org"},
-        {"name": "Python", "url": "https://www.python.org"},
-    ]
     return render_template("index.html", links=links)
+
+
+@app.route("/add", methods=["POST"])
+def add_link():
+    name = request.form.get("name", "").strip()
+    url = request.form.get("url", "").strip()
+    if name and url:
+        links.append({"name": name, "url": url})
+    return redirect(url_for("home"))
 
 
 @app.route("/about")
