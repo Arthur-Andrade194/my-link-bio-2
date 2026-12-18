@@ -90,8 +90,8 @@ ul {
 
 .link-card {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1rem;
   padding: 1rem 1.1rem;
   border: 1px solid #d8deea;
@@ -100,53 +100,46 @@ ul {
   transition: border-color 150ms ease, transform 150ms ease;
 }
 
+.link-card-image {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
 .link-card:hover {
   transform: translateY(-2px);
   border-color: #a5b4fc;
 }
 
-.link-card a {
-  color: #3730a3;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.link-card a:hover {
-  text-decoration: underline;
-}
-
 .link-card-copy {
   min-width: 0;
-  flex: 1;
 }
 
-.link-metadata {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0.75rem 0 0;
+.link-card-title {
+  display: block;
+  color: #172033;
+  font-size: 1.1rem;
+}
+
+.link-card-description {
+  margin: 0.5rem 0;
   color: #526078;
-  font-size: 0.875rem;
 }
 
-.link-metadata div {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 0.5rem;
-}
-
-.link-metadata dt {
-  font-weight: 600;
-}
-
-.link-metadata dd {
-  min-width: 0;
-  margin: 0;
+.link-card-url {
+  display: inline-block;
+  max-width: 100%;
+  color: #4f46e5;
+  font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
 .link-card-actions {
   display: flex;
   align-items: center;
+  align-self: flex-end;
   gap: 0.5rem;
 }
 
