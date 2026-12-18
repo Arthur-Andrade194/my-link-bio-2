@@ -27,8 +27,9 @@ def add_link():
 def delete_link():
     try:
         link_index = int(request.form.get("link_index", ""))
-        links.pop(link_index)
-    except (ValueError, IndexError):
+        if 0 <= link_index < len(links):
+            links.pop(link_index)
+    except ValueError:
         pass
     return redirect(url_for("home"))
 
