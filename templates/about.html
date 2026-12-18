@@ -4,9 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
-    <h1>About</h1>
-    <p>This is my personal link page.</p>
+    <main class="page-container">
+      <nav class="site-nav">
+        <a href="{{ url_for('home') }}">My Links</a>
+      </nav>
+      <h1>About</h1>
+      <p>This is my personal link page.</p>
+    </main>
   </body>
 </html>
