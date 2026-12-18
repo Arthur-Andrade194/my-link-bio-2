@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
@@ -32,6 +32,22 @@ def delete_link():
     except ValueError:
         pass
     return redirect(url_for("home"))
+
+
+@app.route("/edit/<int:link_index>", methods=["GET", "POST"])
+def edit_link(link_index):
+    if link_index >= len(links):
+        abort(404)
+
+    link = links[link_index]
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        url = request.form.get("url", "").strip()
+        if name and url:
+            link.update({"name": name, "url": url})
+        return redirect(url_for("home"))
+
+    return render_template("edit.html", link=link, link_index=link_index)
 
 
 @app.route("/about")
