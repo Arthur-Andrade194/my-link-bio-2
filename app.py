@@ -1,6 +1,7 @@
 import logging
+import os
 
-from flask import Flask, abort, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, url_for
 import requests
 from bs4 import BeautifulSoup
 
@@ -8,6 +9,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev")
 
 NOT_AVAILABLE = "Not Available"
 
@@ -59,8 +61,12 @@ def add_link():
         metadata = open_graph_tags(url)
         links.append({"name": name, "url": url, **metadata})
         logger.info("Added link '%s' with URL %s", name, url)
-        if all(value == NOT_AVAILABLE for value in metadata.values()):
+        if all(metadata[field] == NOT_AVAILABLE for field in ("title", "description", "image_url")):
             logger.warning("Could not retrieve Open Graph metadata for URL %s", url)
+            flash(
+                "We saved your link but could not retrieve a preview for that URL.",
+                "warning",
+            )
     return redirect(url_for("home"))
 
 
