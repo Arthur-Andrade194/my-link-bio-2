@@ -1,6 +1,11 @@
+import logging
+
 from flask import Flask, abort, redirect, render_template, request, url_for
 import requests
 from bs4 import BeautifulSoup
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
@@ -13,7 +18,7 @@ links = [
 ]
 
 
-def get_page_metadata(url):
+def open_graph_tags(url):
     metadata = {
         "title": NOT_AVAILABLE,
         "description": NOT_AVAILABLE,
@@ -23,16 +28,17 @@ def get_page_metadata(url):
     try:
         response = requests.get(url, timeout=5)
         response.raise_for_status()
-    except requests.RequestException:
+    except requests.RequestException as error:
+        logger.warning("Failed to fetch Open Graph metadata for URL %s: %s", url, error)
         return metadata
 
     soup = BeautifulSoup(response.text, "html.parser")
-    open_graph_tags = {
+    meta_properties = {
         "title": "og:title",
         "description": "og:description",
         "image_url": "og:image",
     }
-    for field, property_name in open_graph_tags.items():
+    for field, property_name in meta_properties.items():
         tag = soup.find("meta", property=property_name)
         if tag and tag.get("content", "").strip():
             metadata[field] = tag["content"].strip()
@@ -50,7 +56,11 @@ def add_link():
     name = request.form.get("name", "").strip()
     url = request.form.get("url", "").strip()
     if name and url:
-        links.append({"name": name, "url": url, **get_page_metadata(url)})
+        metadata = open_graph_tags(url)
+        links.append({"name": name, "url": url, **metadata})
+        logger.info("Added link '%s' with URL %s", name, url)
+        if all(value == NOT_AVAILABLE for value in metadata.values()):
+            logger.warning("Could not retrieve Open Graph metadata for URL %s", url)
     return redirect(url_for("home"))
 
 
@@ -77,7 +87,7 @@ def edit_link(link_index):
         if name and url:
             updated_link = {"name": name, "url": url}
             if url != link["url"]:
-                updated_link.update(get_page_metadata(url))
+                updated_link.update(open_graph_tags(url))
             link.update(updated_link)
         return redirect(url_for("home"))
 
