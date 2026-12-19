@@ -10,6 +10,7 @@ A Flask link-in-bio page for collecting and sharing website links.
 - Fetch each site’s Open Graph title, description, and image URL for a rich card. Missing metadata or fetch errors display as “Not Available.”
 - Edit or delete links from their cards.
 - View an About page and custom 404 and 500 error pages.
+- Visit the Contact page at `/contact` or select Contact in the site navigation to see the email address `test@test.com` and message “generic short msg.”
 - Link data is stored in memory and resets when the app restarts.
 
 ## Setup
