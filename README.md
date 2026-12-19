@@ -8,6 +8,7 @@ A Flask link-in-bio page for collecting and sharing website links.
 
 - Add links by entering a site name and URL on the homepage.
 - Fetch each site’s Open Graph title, description, and image URL for a rich card. Missing metadata or fetch errors display as “Not Available.”
+- Show a warning after saving a link when none of its preview metadata could be retrieved, and mark cards with missing metadata as “Preview incomplete.”
 - Edit or delete links from their cards.
 - View an About page and custom 404 and 500 error pages.
 - Link data is stored in memory and resets when the app restarts.
@@ -28,6 +29,8 @@ Open the local address printed by Flask. To run the app with Gunicorn, use:
 ```bash
 gunicorn app:app
 ```
+
+Flask uses `SECRET_KEY` to secure session-backed flash messages. Locally, the app defaults to `dev`; set `SECRET_KEY` to a private value for other deployments. The Render Blueprint in `render.yaml` generates this value for the hosted service.
 
 ## Dependencies
 
