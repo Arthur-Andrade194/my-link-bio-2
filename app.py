@@ -1,7 +1,8 @@
 import logging
 import os
+from datetime import datetime, timezone
 
-from flask import Flask, abort, flash, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, url_for
 import requests
 from bs4 import BeautifulSoup
 
@@ -51,6 +52,16 @@ def open_graph_tags(url):
 @app.route("/")
 def home():
     return render_template("index.html", links=links)
+
+
+@app.route("/health")
+def health_check():
+    try:
+        current_time = datetime.now(timezone.utc).isoformat()
+        return jsonify({"status": "ok", "time": current_time}), 200
+    except Exception:
+        logger.exception("Health check failed")
+        return jsonify({"status": "error"}), 500
 
 
 @app.route("/add", methods=["POST"])
