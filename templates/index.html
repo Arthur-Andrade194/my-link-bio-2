@@ -12,6 +12,15 @@
         <a href="{{ url_for('about') }}">About</a>
       </nav>
       <h1>My Links</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flash-messages" aria-live="polite">
+            {% for category, message in messages %}
+              <li class="flash-message flash-{{ category }}" role="alert">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
       <form action="{{ url_for('add_link') }}" method="post">
         <label for="name">Site name:</label>
         <input type="text" id="name" name="name" placeholder="My website" required>
@@ -19,9 +28,13 @@
         <input type="url" id="url" name="url" placeholder="https://example.com" required>
         <button type="submit">Add Link</button>
       </form>
-      <ul>
+      <ul class="link-list">
         {% for link in links %}
-          <li class="link-card">
+          {% set metadata_missing = link.title == "Not Available" or link.description == "Not Available" or link.image_url == "Not Available" %}
+          <li class="link-card{% if metadata_missing %} link-card-incomplete{% endif %}">
+            {% if metadata_missing %}
+              <span class="preview-status">Preview incomplete</span>
+            {% endif %}
             {% if link.image_url and link.image_url != "Not Available" %}
               <img class="link-card-image" src="{{ link.image_url }}" alt="{{ link.title if link.title and link.title != 'Not Available' else link.name }}">
             {% endif %}
