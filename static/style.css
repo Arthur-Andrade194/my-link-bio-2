@@ -88,6 +88,22 @@ ul {
   list-style: none;
 }
 
+.flash-messages {
+  margin-bottom: 1rem;
+}
+
+.flash-message {
+  padding: 0.85rem 1rem;
+  border: 1px solid #f59e0b;
+  border-radius: 0.65rem;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.link-list {
+  margin-top: 1rem;
+}
+
 .link-card {
   display: flex;
   flex-direction: column;
@@ -111,6 +127,25 @@ ul {
 .link-card:hover {
   transform: translateY(-2px);
   border-color: #a5b4fc;
+}
+
+.link-card-incomplete {
+  border-color: #fbbf24;
+  background: #fffdf5;
+}
+
+.link-card-incomplete:hover {
+  border-color: #d97706;
+}
+
+.preview-status {
+  align-self: flex-start;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .link-card-copy {
