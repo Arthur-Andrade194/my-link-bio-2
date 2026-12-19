@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page-container">
+      <nav class="site-nav">
+        <a href="{{ url_for('home') }}">My Links</a>
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+      <h1>Contact</h1>
+      <p>{{ message }}</p>
+      <p><a href="mailto:{{ email }}">{{ email }}</a></p>
+    </main>
+  </body>
+</html>
